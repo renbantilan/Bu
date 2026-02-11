@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Will You Be My Valentine?</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at top, #ffccd5, #ff8fab);
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .card {
+      position: relative;
+      z-index: 2;
+      background: rgba(255,255,255,0.95);
+      padding: 40px;
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+      max-width: 360px;
+    }
+
+    h1 {
+      color: #d62839;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #555;
+      margin-bottom: 20px;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 14px 26px;
+      margin: 8px;
+      border: none;
+      border-radius: 30px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    #yesBtn {
+      background: #e63946;
+      color: white;
+    }
+
+    #noBtn {
+      background: #adb5bd;
+      color: white;
+    }
+
+    #messageIcon {
+      display: none;
+      margin-top: 20px;
+      font-size: 32px;
+      cursor: pointer;
+    }
+
+    #loveMessage {
+      display: none;
+      margin-top: 15px;
+      font-size: 17px;
+      color: #2a9d8f;
+      animation: fadeIn 1.5s ease;
+    }
+
+    #finalLine {
+      display: none;
+      margin-top: 12px;
+      font-size: 15px;
+      color: #e63946;
+      font-style: italic;
+      animation: fadeIn 2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ❤️ Falling hearts */
+    .heart {
+      position: absolute;
+      top: -10px;
+      color: #e63946;
+      animation: fall linear forwards;
+      opacity: 0.9;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Will you be my Valentine, Bubu? 💖</h1>
+    <p>
+      Every moment feels warmer with you.  
+      Would you make this Valentine’s Day special with me? 🌹
+    </p>
+
+    <button id="yesBtn">Yes 💕</button>
+    <button id="noBtn">No</button>
+
+    <div id="messageIcon">💌</div>
+
+    <div id="loveMessage">
+      Bubu, I choose you today, tomorrow, and always.  
+      Thank you for saying yes — my heart is yours. Just so you know, my love, I truly want to marry you and build a beautiful family with you. Every dream I have for the future begins and ends with you. I can’t wait to see you and wrap my arms around you, holding you so tight as if I never want to let you go. I miss you every single day, in every moment, in every heartbeat. Please keep yourself safe and take care always, my love. No matter where we are, my heart is always with you. Happy Valentine’s Day, my Bubu. You are my forever.💘 I LOVE YOU SO MUCH MY BEAUTIFUL HABIBI!!!
+    </div>
+
+    <div id="finalLine">
+      You really can’t escape love 💖
+    </div>
+  </div>
+
+  <!-- 🎵 Background Music -->
+  <audio id="bgMusic" loop>
+    <source src="perfect.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const music = document.getElementById("bgMusic");
+    const messageIcon = document.getElementById("messageIcon");
+    const loveMessage = document.getElementById("loveMessage");
+    const finalLine = document.getElementById("finalLine");
+
+    let heartInterval;
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "❤";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = (16 + Math.random() * 20) + "px";
+      heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 6000);
+    }
+
+    // YES button
+    yesBtn.addEventListener("click", () => {
+      music.play();
+      yesBtn.disabled = true;
+      yesBtn.innerText = "You chose me 💖";
+
+      messageIcon.style.display = "block";
+
+      if (!heartInterval) {
+        heartInterval = setInterval(createHeart, 300);
+      }
+    });
+
+    // Message icon click
+    messageIcon.addEventListener("click", () => {
+      loveMessage.style.display = "block";
+      finalLine.style.display = "block";
+    });
+
+    // NO button runs away 😆
+    noBtn.addEventListener("pointerenter", () => {
+      const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+      const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+
+      noBtn.style.position = "fixed";
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    });
+  </script>
+
+</body>
+</html>
